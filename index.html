@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J & E Sourcing | Dubai to Zimbabwe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --bg-elevated: #111827;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #d4a853;
+      --accent-light: #f0d590;
+      --card: #1a2234;
+      --border: #2a3548;
+      --gradient-start: #0f172a;
+      --gradient-end: #1e1b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Background atmosphere */
+    .hero-bg {
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(212, 168, 83, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 60% at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 100% at 50% 100%, rgba(30, 27, 75, 0.4) 0%, transparent 60%),
+        linear-gradient(180deg, var(--gradient-start) 0%, var(--bg) 100%);
+    }
+
+    /* Geometric pattern overlay */
+    .pattern-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='none' stroke='%23d4a853' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Service cards */
+    .service-card {
+      background: linear-gradient(145deg, var(--card) 0%, rgba(26, 34, 52, 0.6) 100%);
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px -20px rgba(212, 168, 83, 0.2);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1);
+      background: var(--accent);
+    }
+
+    .service-icon {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #c4983d 100%);
+      color: var(--bg);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -10px rgba(212, 168, 83, 0.5);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    /* WhatsApp button */
+    .btn-whatsapp {
+      background: #25D366;
+      transition: all 0.3s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -10px rgba(37, 211, 102, 0.5);
+    }
+
+    /* QR Code container */
+    .qr-container {
+      background: white;
+      padding: 16px;
+      border-radius: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qr-container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(212, 168, 83, 0.2);
+    }
+
+    /* Step numbers */
+    .step-number {
+      background: linear-gradient(135deg, var(--accent) 0%, #c4983d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Globe pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Nav */
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 15, 26, 0.8);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Focus states */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#" class="flex items-center gap-3" aria-label="J & E Sourcing Home">
+          <img src="https://z-cdn-media.chatglm.cn/files/0fcff907-a425-4b48-892e-a2461e0c991f.jpeg?auth_key=1877810347-f6d108c5fa8c459ea5ccb3de70be0fda-0-4d6d2b58d0d38a5e93d13c86c8ffda1f" alt="J & E Sourcing Logo" class="h-10 md:h-12 w-auto rounded-lg">
+          <div class="hidden sm:block">
+            <span class="font-display font-bold text-lg tracking-wide">J & E SOURCING</span>
+            <p class="text-xs text-[var(--muted)] -mt-1">Delivering Excellence</p>
+          </div>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm text-[var(--muted)] hover:text-white transition-colors">Services</a>
+          <a href="#how-it-works" class="text-sm text-[var(--muted)] hover:text-white transition-colors">How It Works</a>
+          <a href="#why-us" class="text-sm text-[var(--muted)] hover:text-white transition-colors">Why Us</a>
+          <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full text-sm">
+            <span>Get Started</span>
+          </a>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden p-2 text-[var(--muted)] hover:text-white" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-[var(--bg-elevated)] z-50 border-l border-white/5 p-6 md:hidden">
+    <button id="menu-close" class="absolute top-4 right-4 p-2 text-[var(--muted)] hover:text-white" aria-label="Close menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <nav class="mt-12 flex flex-col gap-6">
+      <a href="#services" class="text-lg text-[var(--muted)] hover:text-white transition-colors">Services</a>
+      <a href="#how-it-works" class="text-lg text-[var(--muted)] hover:text-white transition-colors">How It Works</a>
+      <a href="#why-us" class="text-lg text-[var(--muted)] hover:text-white transition-colors">Why Us</a>
+      <a href="#contact" class="btn-primary px-5 py-3 rounded-full text-center mt-4">
+        <span>Get Started</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-bg pattern-overlay min-h-screen relative pt-20 md:pt-0 flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-32 relative">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="reveal">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[var(--accent)] text-sm font-medium mb-6">
+              <span class="w-2 h-2 bg-[var(--accent)] rounded-full animate-pulse"></span>
+              Trusted by 500+ Zimbabwean Customers
+            </span>
+          </div>
+          
+          <h1 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6">
+            Buy From <span class="text-[var(--accent)]">Dubai</span>,<br>
+            Delivered To <span class="text-[var(--accent)]">Zimbabwe</span>
+          </h1>
+          
+          <p class="reveal reveal-delay-2 text-lg sm:text-xl text-[var(--muted)] max-w-xl mb-8 leading-relaxed">
+            Your trusted sourcing partner. We source, purchase, and deliver premium products from Dubai directly to Zimbabwe with care and reliability.
+          </p>
+          
+          <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="btn-primary px-8 py-4 rounded-full text-center text-lg">
+              <span>Start Shopping Now</span>
+            </a>
+            <a href="https://wa.me/263713807494" target="_blank" rel="noopener" class="btn-whatsapp px-8 py-4 rounded-full text-center text-lg font-semibold flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2 reveal reveal-delay-2">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-r from-[var(--accent)]/20 to-indigo-500/20 rounded-3xl blur-2xl"></div>
+            <img 
+              src="https://z-cdn-media.chatglm.cn/files/db044f2a-c154-4093-bff5-f19d3ba4a650.png?auth_key=1877811435-b0a1a71810fe4395826a9d21a4351938-0-240abb6f86b44d3cab38a0455a9adff0" 
+              alt="Lady shopping in modern Dubai mall - J & E Sourcing" 
+              class="relative rounded-2xl shadow-2xl w-full object-cover"
+            >
+            
+            <!-- Stats overlay -->
+            <div class="absolute -bottom-6 -left-6 sm:-left-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-xl">
+              <div class="flex items-center gap-3">
+                <div class="relative">
+                  <div class="w-12 h-12 rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </div>
+                  <div class="absolute inset-0 rounded-full border-2 border-[var(--accent)] pulse-ring"></div>
+                </div>
+                <div>
+                  <p class="text-2xl font-bold">100%</p>
+                  <p class="text-sm text-[var(--muted)]">Secure Delivery</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
+      <div class="w-6 h-10 border-2 border-[var(--muted)]/30 rounded-full flex justify-center pt-2">
+        <div class="w-1.5 h-3 bg-[var(--accent)] rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 md:py-32 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--card)]/30 to-transparent"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center mb-16">
+        <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+          What We <span class="text-[var(--accent)]">Offer</span>
+        </h2>
+        <p class="reveal reveal-delay-1 text-[var(--muted)] text-lg max-w-2xl mx-auto">
+          From sourcing to delivery, we handle every step so you can shop with complete confidence.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Product Sourcing -->
+        <article class="reveal reveal-delay-1 service-card rounded-2xl p-8 group">
+          <div class="service-icon w-16 h-16 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-[var(--accent)] group-hover:text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-3">Product Sourcing</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            Can't find what you need? We search Dubai's vast markets to find exactly what you're looking for, from electronics to fashion.
+          </p>
+        </article>
+
+        <!-- Best Prices -->
+        <article class="reveal reveal-delay-2 service-card rounded-2xl p-8 group">
+          <div class="service-icon w-16 h-16 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-[var(--accent)] group-hover:text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-3">Best Prices</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            We negotiate directly with suppliers and wholesalers to get you the best deals. No middlemen, no hidden fees.
+          </p>
+        </article>
+
+        <!-- Secure Packaging -->
+        <article class="reveal reveal-delay-3 service-card rounded-2xl p-8 group">
+          <div class="service-icon w-16 h-16 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-[var(--accent)] group-hover:text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-3">Secure Packaging</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            Every item is carefully wrapped and protected. We treat your purchases as if they were our own precious cargo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20 md:py-32 relative overflow-hidden">
+    <div class="absolute top-1/2 left-0 w-96 h-96 bg-[var(--accent)]/5 rounded-full blur-3xl -translate-y-1/2"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center mb-16">
+        <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+          How It <span class="text-[var(--accent)]">Works</span>
+        </h2>
+        <p class="reveal reveal-delay-1 text-[var(--muted)] text-lg max-w-2xl mx-auto">
+          Four simple steps to get products from Dubai to your doorstep in Zimbabwe.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Step 1 -->
+        <div class="reveal reveal-delay-1 text-center group">
+          <div class="relative inline-block mb-6">
+            <span class="step-number font-display text-7xl font-black opacity-20 group-hover:opacity-40 transition-opacity">01</span>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[var(--accent)] rounded-xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Tell Us What You Need</h3>
+          <p class="text-[var(--muted)] text-sm">Send us product links, photos, or descriptions via WhatsApp or our contact form.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal reveal-delay-2 text-center group">
+          <div class="relative inline-block mb-6">
+            <span class="step-number font-display text-7xl font-black opacity-20 group-hover:opacity-40 transition-opacity">02</span>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[var(--accent)] rounded-xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Get Your Quote</h3>
+          <p class="text-[var(--muted)] text-sm">We'll source your items and provide a detailed quote including product cost and shipping.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal reveal-delay-3 text-center group">
+          <div class="relative inline-block mb-6">
+            <span class="step-number font-display text-7xl font-black opacity-20 group-hover:opacity-40 transition-opacity">03</span>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[var(--accent)] rounded-xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Make Payment</h3>
+          <p class="text-[var(--muted)] text-sm">Pay securely via bank transfer, mobile money, or cash. We accept EcoCash, InnBucks & more.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="reveal reveal-delay-4 text-center group">
+          <div class="relative inline-block mb-6">
+            <span class="step-number font-display text-7xl font-black opacity-20 group-hover:opacity-40 transition-opacity">04</span>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-[var(--accent)] rounded-xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-[var(--bg)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Receive Your Items</h3>
+          <p class="text-[var(--muted)] text-sm">We deliver to Harare, Bulawayo, and all major cities. Pick-up points also available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us" class="py-20 md:py-32 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-[var(--card)]/50 to-transparent"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            Why Choose <span class="text-[var(--accent)]">J & E Sourcing</span>?
+          </h2>
+          <p class="reveal reveal-delay-1 text-[var(--muted)] text-lg mb-10 leading-relaxed">
+            We understand that trusting someone with your hard-earned money isn't easy. That's why we've built our reputation on transparency, reliability, and genuine care for every customer.
+          </p>
+
+          <div class="space-y-6">
+            <div class="reveal reveal-delay-2 flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-[var(--accent)]/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">Fully Transparent Pricing</h3>
+                <p class="text-[var(--muted)]">No hidden fees, no surprises. You know exactly what you're paying for before you commit.</p>
+              </div>
+            </div>
+
+            <div class="reveal reveal-delay-3 flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-[var(--accent)]/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">Real-Time Updates</h3>
+                <p class="text-[var(--muted)]">Track your order from purchase in Dubai to arrival in Zimbabwe with regular photo updates.</p>
+              </div>
+            </div>
+
+            <div class="reveal reveal-delay-4 flex gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-[var(--accent)]/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">Dedicated Support</h3>
+                <p class="text-[var(--muted)]">Have questions? Our team is just a WhatsApp message away, ready to help anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="reveal reveal-delay-2 grid grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center hover:border-[var(--accent)]/50 transition-colors">
+            <span class="font-display text-4xl lg:text-5xl font-bold text-[var(--accent)]">500+</span>
+            <p class="text-[var(--muted)] mt-2">Happy Customers</p>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center hover:border-[var(--accent)]/50 transition-colors">
+            <span class="font-display text-4xl lg:text-5xl font-bold text-[var(--accent)]">3K+</span>
+            <p class="text-[var(--muted)] mt-2">Products Delivered</p>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center hover:border-[var(--accent)]/50 transition-colors">
+            <span class="font-display text-4xl lg:text-5xl font-bold text-[var(--accent)]">100%</span>
+            <p class="text-[var(--muted)] mt-2">Satisfaction Rate</p>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center hover:border-[var(--accent)]/50 transition-colors">
+            <span class="font-display text-4xl lg:text-5xl font-bold text-[var(--accent)]">24/7</span>
+            <p class="text-[var(--muted)] mt-2">Customer Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / WhatsApp Section -->
+  <section id="contact" class="py-20 md:py-32 relative">
+    <div class="absolute inset-0 hero-bg"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="bg-gradient-to-br from-[var(--card)] to-[var(--bg-elevated)] border border-[var(--border)] rounded-3xl p-8 md:p-12 lg:p-16 overflow-hidden relative">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[var(--accent)]/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        
+        <div class="grid lg:grid-cols-2 gap-12 items-center relative">
+          <div>
+            <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+              Ready to Start <span class="text-[var(--accent)]">Shopping</span>?
+            </h2>
+            <p class="reveal reveal-delay-1 text-[var(--muted)] text-lg mb-8 leading-relaxed">
+              Join our WhatsApp group for exclusive deals, product updates, and to place your orders. Scan the QR code or click the button below to connect with us instantly.
+            </p>
+            
+            <div class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4">
+              <a href="https://wa.me/971582105428" target="_blank" rel="noopener" class="btn-whatsapp px-8 py-4 rounded-full text-center text-lg font-semibold flex items-center justify-center gap-3">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Contact Us on WhatsApp
+              </a>
+              <a href="tel:+263713807494" class="btn-primary px-8 py-4 rounded-full text-center text-lg">
+                <span>Call Us Now</span>
+              </a>
+            </div>
+            
+            <div class="reveal reveal-delay-3 mt-8 flex items-center gap-3 text-[var(--muted)]">
+              <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-sm">Usually responds within 10 minutes</span>
+            </div>
+          </div>
+
+          <!-- QR Code -->
+          <div class="reveal reveal-delay-2 flex flex-col items-center">
+            <p class="text-[var(--muted)] mb-4 text-sm">Scan to join WhatsApp group</p>
+            <div class="qr-container">
+              <img 
+                src="https://z-cdn-media.chatglm.cn/files/32d0b227-ab2f-4c1a-8dc6-dbfc9936c219.jpeg?auth_key=1877810849-ccf104b5073a4b238c4af7c0a7a1c952-0-21f746dcb29e39db27ea09fc62df588c" 
+                alt="Scan QR code to join J&E Sourcing WhatsApp group" 
+                class="w-48 h-48 rounded-lg object-cover"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div class="md:col-span-2">
+          <img src="https://z-cdn-media.chatglm.cn/files/0fcff907-a425-4b48-892e-a2461e0c991f.jpeg?auth_key=1877810347-f6d108c5fa8c459ea5ccb3de70be0fda-0-4d6d2b58d0d38a5e93d13c86c8ffda1f" alt="J & E Sourcing Logo" class="h-12 w-auto rounded-lg mb-4">
+          <p class="text-[var(--muted)] max-w-sm">
+            Your trusted Dubai sourcing partner. We make shopping from Dubai easy for Zimbabweans. Sourcing solutions. Delivering excellence.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#services" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Services</a></li>
+            <li><a href="#how-it-works" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">How It Works</a></li>
+            <li><a href="#why-us" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Why Choose Us</a></li>
+            <li><a href="#contact" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-2 text-[var(--muted)]">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <a href="https://wa.me/263713807494" class="hover:text-[var(--accent)] transition-colors">+263 713 807 494</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:info@jesourcing.com" class="hover:text-[var(--accent)] transition-colors">info@jesourcing.com</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Harare, Zimbabwe</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-[var(--muted)]">
+          &copy; 2024 J & E Sourcing. All rights reserved.
+        </p>
+        <p class="text-sm text-[var(--muted)]">
+          Sourcing Solutions. Delivering Excellence.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    
+    // Mobile menu toggle
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMenu();
+      }
+    });
+
+    // Scroll reveal with IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const navHeight = document.querySelector('nav').offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Nav background on scroll
+    const nav = document.querySelector('nav');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+      } else {
+        nav.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
